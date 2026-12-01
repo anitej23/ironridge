@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <title>How Did We Do? | Iron Ridge Hauling Services</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html">IRON RIDGE <span>HAULING</span></a>
+  </div>
+</header>
+<main id="main">
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <div class="eyebrow">Feedback</div>
+      <h1 style="font-size:clamp(44px,6vw,72px);text-transform:uppercase;margin:12px 0 20px">How did we do?</h1>
+
+      <form class="form" id="feedback-form" novalidate>
+        <div class="form-msg info" id="demo-msg" role="status">Demo mode: feedback is not saved.</div>
+        <fieldset class="stars full">
+          <legend>Rate your job <span class="req" aria-hidden="true">*</span></legend>
+          <label><input type="radio" name="score" value="1"><span>1</span></label>
+          <label><input type="radio" name="score" value="2"><span>2</span></label>
+          <label><input type="radio" name="score" value="3"><span>3</span></label>
+          <label><input type="radio" name="score" value="4"><span>4</span></label>
+          <label><input type="radio" name="score" value="5"><span>5</span></label>
+          <small class="full">1 = poor, 5 = excellent</small>
+        </fieldset>
+        <label class="field full">Anything we could do better? <small>(optional)</small>
+          <textarea name="comment" maxlength="2000"></textarea>
+        </label>
+        <div class="form-msg error" id="fb-error" role="alert"></div>
+        <button class="btn btn-primary" type="submit" id="fb-btn">Send feedback</button>
+      </form>
+
+      <div id="fb-done" hidden>
+        <p style="font-size:22px">Thank you! Your feedback helps a small local business a lot.</p>
+        <p class="muted" id="review-ask" hidden>If you were happy with the job, a Google review would mean a lot to us.</p>
+        <div class="btn-row" style="margin-top:16px">
+          <a class="btn btn-primary" id="review-link" href="#" target="_blank" rel="noopener" hidden>Leave a Google review</a>
+          <a class="btn btn-ghost" href="index.html">Back to home</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/feedback.js"></script>
+</body>
+</html>

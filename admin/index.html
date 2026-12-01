@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin | Iron Ridge</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <title>Owner Dashboard | Iron Ridge</title>
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -24,15 +28,40 @@
 
 <main id="main" class="container admin-main">
   <div class="form-msg info show" id="demo-banner" hidden>Demo mode: showing sample data. Connect Supabase in js/config.js to see real requests.</div>
+  <div class="form-msg info" id="notice" role="status"></div>
 
   <!-- Login -->
   <section id="login-view" hidden>
     <form class="form login-form" id="login-form">
-      <h1 style="font-size:44px;text-transform:uppercase;grid-column:1/-1">Owner login</h1>
+      <h1 class="form-title">Owner login</h1>
       <label class="field full">Email<input type="email" name="email" autocomplete="username" required></label>
       <label class="field full">Password<input type="password" name="password" autocomplete="current-password" required></label>
       <div class="form-msg error" id="login-error" role="alert"></div>
       <button class="btn btn-primary" type="submit">Log in</button>
+      <button class="link-btn full" type="button" id="forgot-btn">Forgot password?</button>
+    </form>
+  </section>
+
+  <!-- Forgot password -->
+  <section id="forgot-view" hidden>
+    <form class="form login-form" id="forgot-form">
+      <h1 class="form-title">Reset password</h1>
+      <p class="muted full">Enter the owner email. If it matches an account, a reset link will be sent.</p>
+      <label class="field full">Email<input type="email" name="email" autocomplete="username" required></label>
+      <button class="btn btn-primary" type="submit">Send reset link</button>
+      <button class="link-btn full" type="button" id="back-login">Back to login</button>
+    </form>
+  </section>
+
+  <!-- Set new password (after clicking the reset email link) -->
+  <section id="newpass-view" hidden>
+    <form class="form login-form" id="newpass-form">
+      <h1 class="form-title">Choose a new password</h1>
+      <p class="muted full">At least 12 characters. A short phrase works well, like "orange truck hauls couches".</p>
+      <label class="field full">New password<input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
+      <label class="field full">Type it again<input type="password" name="confirm" autocomplete="new-password" minlength="12" required></label>
+      <div class="form-msg error" id="newpass-error" role="alert"></div>
+      <button class="btn btn-primary" type="submit">Save password</button>
     </form>
   </section>
 
@@ -40,14 +69,18 @@
   <section id="dash-view" hidden>
     <div class="dash-head">
       <h1>Dashboard</h1>
-      <label class="field inline">Range
-        <select id="range" class="input">
-          <option value="7">Last 7 days</option>
-          <option value="30" selected>Last 30 days</option>
-          <option value="90">Last 90 days</option>
-          <option value="3650">All time</option>
-        </select>
-      </label>
+      <div class="filters">
+        <label class="field inline">Range
+          <select id="range" class="input">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="3650">All time</option>
+          </select>
+        </label>
+        <button class="btn btn-ghost btn-sm" id="refresh-btn" type="button">Refresh</button>
+        <button class="btn btn-ghost btn-sm" id="export-btn" type="button">Export CSV</button>
+      </div>
     </div>
 
     <div class="kpis" id="kpis"></div>
@@ -92,9 +125,8 @@
     </div>
   </section>
 
-  <!-- Detail drawer -->
-  <dialog id="detail">
-    <form method="dialog" class="detail-close"><button class="btn btn-ghost btn-sm" aria-label="Close">Close</button></form>
+  <dialog id="detail" aria-labelledby="detail-name">
+    <form method="dialog" class="detail-close"><button class="btn btn-ghost btn-sm">Close</button></form>
     <div id="detail-body"></div>
   </dialog>
 </main>

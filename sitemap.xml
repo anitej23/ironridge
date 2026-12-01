@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Update the domain in every <loc> when the custom domain is live -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://anitej23.github.io/ironridge/</loc><priority>1.0</priority></url>
+  <url><loc>https://anitej23.github.io/ironridge/services.html</loc><priority>0.8</priority></url>
+  <url><loc>https://anitej23.github.io/ironridge/quote.html</loc><priority>0.9</priority></url>
+  <url><loc>https://anitej23.github.io/ironridge/about.html</loc><priority>0.6</priority></url>
+  <url><loc>https://anitej23.github.io/ironridge/privacy.html</loc><priority>0.3</priority></url>
+</urlset>

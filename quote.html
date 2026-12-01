@@ -3,13 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Get a Free Quote | Iron Ridge Hauling Services</title>
   <meta name="description" content="Request a free junk removal or moving quote from Iron Ridge Hauling Services.">
+  <meta name="theme-color" content="#111214">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Iron Ridge Hauling Services">
+  <meta property="og:title" content="Get a Free Quote | Iron Ridge Hauling Services">
+  <meta property="og:description" content="Send photos of what you need moved or removed and get a clear quote.">
+  <meta property="og:image" content="https://anitej23.github.io/ironridge/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
-  <!-- ANALYTICS snippet here -->
+  <script type="module" src="js/analytics.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,19 +45,20 @@
         <h1 style="font-size:clamp(44px,6vw,64px);text-transform:uppercase;margin:12px 0 16px">Tell us what you need</h1>
         <p class="muted">The more detail and photos you send, the more accurate your quote. We usually reply within [RESPONSE TIME].</p>
         <p class="muted">Prefer to talk? Call or text <a href="tel:[PHONE]">[PHONE]</a>.</p>
+        <p class="muted" style="font-size:15px">Your information is only used to quote and schedule your job. See our <a href="privacy.html">privacy policy</a>.</p>
       </div>
 
       <form class="form" id="quote-form" novalidate>
         <div class="form-msg info" id="demo-msg" role="status">Demo mode: this form is not connected yet, so nothing is saved.</div>
 
         <label class="field">Full name <span class="req" aria-hidden="true">*</span>
-          <input type="text" name="name" autocomplete="name" required>
+          <input type="text" name="name" autocomplete="name" maxlength="120" required>
         </label>
         <label class="field">Phone <span class="req" aria-hidden="true">*</span>
-          <input type="tel" name="phone" autocomplete="tel" required>
+          <input type="tel" name="phone" autocomplete="tel" maxlength="30" required>
         </label>
         <label class="field">Email
-          <input type="email" name="email" autocomplete="email">
+          <input type="email" name="email" autocomplete="email" maxlength="200">
         </label>
         <label class="field">Service <span class="req" aria-hidden="true">*</span>
           <select name="service" required>
@@ -67,19 +79,19 @@
           <input type="date" name="preferred_date">
         </label>
         <label class="field full">Pickup address <span class="req" aria-hidden="true">*</span>
-          <input type="text" name="pickup_address" autocomplete="street-address" required>
+          <input type="text" name="pickup_address" autocomplete="street-address" maxlength="300" required>
         </label>
         <label class="field full">Drop off address <small>(moves only)</small>
-          <input type="text" name="dropoff_address">
+          <input type="text" name="dropoff_address" maxlength="300">
         </label>
         <label class="field full">What are we hauling? <span class="req" aria-hidden="true">*</span>
-          <textarea name="items" required placeholder="Example: 1 sectional couch, 2 mattresses, about 10 boxes"></textarea>
+          <textarea name="items" required maxlength="3000" placeholder="Example: 1 sectional couch, 2 mattresses, about 10 boxes"></textarea>
         </label>
         <label class="field full">Stairs, elevators or tight spaces?
-          <textarea name="access_notes" placeholder="Example: 3rd floor walk up, narrow stairwell"></textarea>
+          <textarea name="access_notes" maxlength="2000" placeholder="Example: 3rd floor walk up, narrow stairwell"></textarea>
         </label>
-        <label class="field">Photos <small>(up to 6)</small>
-          <input type="file" name="photos" accept="image/*" multiple>
+        <label class="field">Photos <small>(up to 6, under 8 MB each)</small>
+          <input type="file" name="photos" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif" multiple>
         </label>
         <label class="field">How did you hear about us?
           <select name="referral_source">
@@ -94,9 +106,20 @@
           </select>
         </label>
         <label class="field">Referral code <small>(optional)</small>
-          <input type="text" name="referral_code">
+          <input type="text" name="referral_code" maxlength="50">
         </label>
 
+        <!-- Honeypot: hidden from people, bots fill it in. Do not remove. -->
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <label class="check full">
+          <input type="checkbox" name="consent" value="yes">
+          <span>I agree that Iron Ridge may contact me by phone, text or email about this quote. <a href="privacy.html">Privacy policy</a></span>
+        </label>
+
+        <div id="turnstile" class="full"></div>
         <div class="form-msg error" id="form-error" role="alert"></div>
         <button class="btn btn-primary" type="submit" id="submit-btn">Send my request</button>
       </form>
@@ -107,7 +130,7 @@
 <footer class="site-footer">
   <div class="container">
     <div>© <span data-year></span> Iron Ridge Hauling Services · Founded by Tommy Le</div>
-    <div><a href="mailto:[EMAIL]">[EMAIL]</a> · <a href="tel:[PHONE]">[PHONE]</a> · [SOCIAL LINKS] · <a href="admin/">Owner login</a></div>
+    <div><a href="mailto:[EMAIL]">[EMAIL]</a> · <a href="tel:[PHONE]">[PHONE]</a> · [SOCIAL LINKS] · <a href="privacy.html">Privacy</a> · <a href="admin/">Owner login</a></div>
   </div>
 </footer>
 <script src="js/main.js"></script>

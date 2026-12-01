@@ -3,13 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Iron Ridge Hauling Services | Junk Removal and Moving</title>
   <meta name="description" content="Junk removal and moving help in Northern Virginia and Blacksburg. Send photos, get a clear quote, and let our crew handle the heavy lifting.">
+  <meta name="theme-color" content="#111214">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Iron Ridge Hauling Services">
+  <meta property="og:title" content="Iron Ridge Hauling Services | Junk Removal and Moving">
+  <meta property="og:description" content="Junk removal and moving help in Northern Virginia and Blacksburg. Get a free quote.">
+  <meta property="og:image" content="https://anitej23.github.io/ironridge/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
-  <!-- ANALYTICS: paste the Cloudflare Web Analytics or Google Analytics snippet here on every page -->
+  <script type="module" src="js/analytics.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +50,7 @@
         </div>
       </div>
       <div class="hero-media">
-        <!-- Replace with <img src="images/hero.jpg" alt="Iron Ridge truck and trailer loaded on a job"> -->
+        <!-- Replace with: <img src="images/hero.jpg" alt="Iron Ridge truck and trailer loaded on a job" width="1200" height="900"> -->
         <div class="placeholder">[Photo: Iron Ridge truck and 10 ft trailer loaded on a job]</div>
       </div>
     </div>
@@ -87,6 +98,7 @@
   <section class="section" id="reviews">
     <div class="container">
       <h2>What customers say</h2>
+      <!-- Only add REAL reviews, with the customer's permission. Remove this section until you have some. -->
       <div class="grid-2">
         <div class="placeholder" style="min-height:140px">[Real customer review, added with permission]</div>
         <div class="placeholder" style="min-height:140px">[Real customer review, added with permission]</div>
@@ -105,7 +117,7 @@
 <footer class="site-footer">
   <div class="container">
     <div>© <span data-year></span> Iron Ridge Hauling Services · Founded by Tommy Le</div>
-    <div><a href="mailto:[EMAIL]">[EMAIL]</a> · <a href="tel:[PHONE]">[PHONE]</a> · [SOCIAL LINKS] · <a href="admin/">Owner login</a></div>
+    <div><a href="mailto:[EMAIL]">[EMAIL]</a> · <a href="tel:[PHONE]">[PHONE]</a> · [SOCIAL LINKS] · <a href="privacy.html">Privacy</a> · <a href="admin/">Owner login</a></div>
   </div>
 </footer>
 <script src="js/main.js"></script>

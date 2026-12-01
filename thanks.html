@@ -3,13 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Request Received | Iron Ridge Hauling Services</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#111214">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/styles.css">
-  <!-- ANALYTICS snippet here (count this page as a conversion) -->
+  <script type="module" src="js/analytics.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -23,6 +27,7 @@
       <div class="eyebrow">Request received</div>
       <h1 style="font-size:clamp(44px,6vw,72px);text-transform:uppercase;margin:12px 0 20px">Thanks, we got it.</h1>
       <p class="muted" style="font-size:19px">We will review your photos and details and get back to you with a quote within [RESPONSE TIME].</p>
+      <div class="form-msg info" id="photo-note" role="status">Your request was sent, but one or more photos did not upload. Text them to <a href="sms:[PHONE]">[PHONE]</a> if you can.</div>
       <p class="muted" id="demo-note" hidden>(Demo mode: nothing was actually sent.)</p>
       <div class="btn-row" style="margin-top:24px">
         <a class="btn btn-primary" href="index.html">Back to home</a>
@@ -31,8 +36,6 @@
     </div>
   </section>
 </main>
-<script>
-  if (new URLSearchParams(location.search).get("demo")) document.getElementById("demo-note").hidden = false;
-</script>
+<script src="js/thanks.js"></script>
 </body>
 </html>

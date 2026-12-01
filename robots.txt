@@ -1,0 +1,11 @@
+# Search engines only read robots.txt at the ROOT of a domain, so this file takes
+# effect once the custom domain is live. Until then the noindex tags on these pages do the job.
+# Note: this hides pages from search. It is NOT security; the admin page is protected by login.
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /feedback.html
+Disallow: /thanks.html
+
+# Update to the custom domain when it is live
+Sitemap: https://anitej23.github.io/ironridge/sitemap.xml
