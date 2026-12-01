@@ -7,7 +7,7 @@
 .field.inline { font-size: 14px; color: var(--muted); }
 .field.inline .input { min-height: 44px; padding: 8px 12px; background: var(--bg); border: 1px solid var(--line-strong); color: var(--text); border-radius: 4px; font: inherit; }
 
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
 .kpi { background: var(--surface); border-radius: var(--radius); padding: 18px 20px; border-top: 3px solid var(--accent); }
 .kpi-label { color: var(--muted); font-size: 14px; }
 .kpi-value { font-family: var(--display); font-size: 40px; font-weight: 700; line-height: 1.1; }
@@ -20,6 +20,15 @@
 .bars { display: flex; align-items: flex-end; gap: 8px; height: 180px; }
 .bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; min-width: 0; }
 .bar-fill { width: 100%; max-width: 40px; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bar-pair { display: flex; align-items: flex-end; gap: 3px; width: 100%; justify-content: center; flex: 1; }
+.bar-col { flex: 1; max-width: 22px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; }
+.bar-fill.outline { background: transparent; border: 2px solid var(--accent); border-bottom: 0; }
+.legend { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin: -8px 0 12px; }
+.legend .key { width: 14px; height: 14px; background: var(--accent); border-radius: 2px; display: inline-block; margin-left: 8px; }
+.legend .key:first-child { margin-left: 0; }
+.legend .key.outline { background: transparent; border: 2px solid var(--accent); }
+.kpi.warn { border-top-color: var(--warn); }
+.kpi.warn .kpi-value { color: #FDE68A; }
 .bar-val { font-size: 13px; color: var(--text-2); }
 .bar-label { font-size: 12px; color: var(--faint); white-space: nowrap; }
 

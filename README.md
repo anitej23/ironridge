@@ -1,4 +1,4 @@
-# Iron Ridge Hauling Services website
+# Iron Ridge Property Services website
 
 Customer website (home, services, about, quote form, feedback page) plus a private owner dashboard for Tommy.
 Plain HTML, CSS and JavaScript on **GitHub Pages**. Data, photos and login on **Supabase**.
@@ -86,7 +86,7 @@ With no keys in `js/config.js` the site runs in demo mode: the form saves nothin
 4. **Authentication > Users > Add user > Create new user**: Tommy's email and a strong password (12+ characters). Tick auto confirm.
 5. Back in the SQL Editor, run (with his real email):
    ```sql
-   insert into public.admins (user_id) select id from auth.users where email = 'tommy@example.com';
+   insert into public.admins (user_id) select id from auth.users where email = 'tommytnl10@gmail.com';
    ```
 6. **Authentication > URL Configuration**:
    - Site URL: `https://anitej23.github.io/ironridge/`
@@ -114,7 +114,7 @@ supabase link --project-ref YOUR_PROJECT_REF        # the id in your Supabase UR
 supabase secrets set \
   TURNSTILE_SECRET_KEY="paste Turnstile secret" \
   RESEND_API_KEY="paste Resend key" \
-  NOTIFY_EMAIL_TO="tommy@example.com" \
+  NOTIFY_EMAIL_TO="tommytnl10@gmail.com" \
   ALLOWED_ORIGINS="https://anitej23.github.io,http://127.0.0.1:5500" \
   ADMIN_URL="https://anitej23.github.io/ironridge/admin/" \
   IP_HASH_SALT="any long random text"

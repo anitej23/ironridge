@@ -78,6 +78,8 @@ p { margin: 0 0 16px; }
   .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 4px; }
   .site-nav.open { display: flex; }
   .site-nav a { padding: 10px 0; }
+  .logo { font-size: 26px; line-height: 1; }
+  .logo span { display: block; font-size: 15px; letter-spacing: 0.18em; margin-top: 4px; }
 }
 
 /* Hero */
@@ -93,6 +95,16 @@ p { margin: 0 0 16px; }
   text-align: center; padding: 24px; min-height: 260px;
 }
 .hero-media .placeholder { min-height: 420px; }
+
+.hero-img { width: 100%; height: 420px; object-fit: cover; border-radius: var(--radius); }
+.hero-card { background: var(--surface); border-radius: var(--radius); border-top: 4px solid var(--accent); padding: 32px; }
+.checks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 18px; }
+.checks li { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; }
+.checks li::before { content: ""; grid-row: span 2; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111214' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.checks strong { font-family: var(--display); font-size: 26px; font-weight: 700; text-transform: uppercase; line-height: 1.1; }
+.checks span { color: var(--muted); }
+.referral { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 32px; }
+.referral > div { flex: 1 1 420px; min-width: 0; }
 
 /* Stats strip */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding: 32px 0; }

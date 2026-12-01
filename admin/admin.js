@@ -8,6 +8,7 @@ const LABELS = {
   nova: "NoVA", blacksburg: "Blacksburg",
   friend: "Friend or family", google: "Google", instagram: "Instagram", facebook: "Facebook",
   flyer: "Flyer", repeat: "Repeat customer", other: "Other",
+  website: "Website", call: "Phone call", text: "Text",
 };
 const label = (v) => LABELS[v] || v || "Not given";
 const money = (n) => (n == null || n === "" ? "-" : `$${Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 })}`);
@@ -187,6 +188,43 @@ async function showDashboard(user) {
 
 $("refresh-btn").addEventListener("click", async () => { rows = await loadRows(); render(); });
 $("export-btn").addEventListener("click", exportCsv);
+$("add-btn").addEventListener("click", () => {
+  $("add-form").reset();
+  $("add-error").classList.remove("show");
+  $("add-dialog").showModal();
+});
+
+// Log a job that came in by phone call, text or Facebook message
+$("add-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const err = $("add-error");
+  err.classList.remove("show");
+  const t = (k) => String(fd.get(k) || "").trim() || null;
+  const n = (k) => (fd.get(k) === "" ? null : Number(fd.get(k)));
+  const row = {
+    channel: t("channel"), name: t("name"), phone: t("phone"), email: t("email"),
+    service: t("service"), area: t("area"), preferred_date: t("preferred_date"),
+    pickup_address: t("pickup_address"), dropoff_address: t("dropoff_address"),
+    items: t("items"), referral_source: t("referral_source"), referral_code: t("referral_code"),
+    status: t("status") || "new", quote_amount: n("quote_amount"),
+  };
+  if (!row.name || !row.phone || !row.service || !row.area || !row.pickup_address || !row.items) {
+    err.textContent = "Fill in name, phone, service, area, pickup address and items.";
+    err.classList.add("show");
+    return;
+  }
+  if (isDemo()) {
+    rows.unshift({ ...row, id: crypto.randomUUID(), created_at: new Date().toISOString(), photo_paths: [], paid: false, feedback_token: crypto.randomUUID() });
+  } else {
+    const { data, error } = await supabase.from("requests").insert(row).select("*").single();
+    if (error) { err.textContent = "Could not save: " + error.message; err.classList.add("show"); return; }
+    rows.unshift(data);
+  }
+  $("add-dialog").close();
+  notice(`Added ${row.name}.`);
+  render();
+});
 
 /* ---------- Rendering ---------- */
 ["range", "status-filter", "search"].forEach((id) => $(id).addEventListener("input", render));
@@ -214,35 +252,51 @@ function renderKpis(set) {
   const onTime = onTimeKnown.filter((r) => r.on_time).length;
   const fb = set.filter((r) => r.feedback_score);
   const avgFb = fb.length ? fb.reduce((s, r) => s + Number(r.feedback_score), 0) / fb.length : null;
-  const unpaid = done.filter((r) => !r.paid).length;
+  // Unpaid balances look at ALL completed jobs, not just the selected range, so nothing is missed
+  const unpaidJobs = rows.filter((r) => r.status === "completed" && !r.paid);
+  const unpaidTotal = unpaidJobs.reduce((s, r) => s + Number(r.final_price || r.quote_amount || 0), 0);
+  const quoted = set.filter((r) => r.quote_amount != null);
+  const weeks = Math.max(1, Math.min(Number($("range").value), 365) / 7);
 
   const kpis = [
-    ["Quote requests", set.length, `${set.filter((r) => r.status === "new").length} still new`],
-    ["Request to job", set.length ? `${Math.round((won.length / set.length) * 100)}%` : "-", `${won.length} booked or done`],
-    ["Jobs completed", done.length, unpaid ? `${unpaid} not marked paid` : "All paid"],
-    ["Revenue", money(revenue), costs ? `${money(revenue - costs)} after expenses` : (done.length ? `Avg ${money(revenue / done.length)} per job` : "No completed jobs")],
+    ["Quote requests", set.length, `${set.filter((r) => r.status === "new").length} still need a quote`],
+    ["Quotes sent", quoted.length, quoted.length ? `Avg quote ${money(quoted.reduce((s, r) => s + Number(r.quote_amount), 0) / quoted.length)}` : "None yet"],
+    ["Conversion", set.length ? `${Math.round((won.length / set.length) * 100)}%` : "-", `${won.length} requests booked or done`],
+    ["Jobs completed", done.length, `${(done.length / weeks).toFixed(1)} per week`],
+    ["Revenue", money(revenue), done.length ? `Avg ${money(revenue / done.length)} per job` : "No completed jobs"],
+    ["Expenses", money(costs), "Entered on each job"],
+    ["Profit", money(revenue - costs), revenue ? `${Math.round(((revenue - costs) / revenue) * 100)}% margin` : "Revenue minus expenses"],
+    ["Unpaid balances", money(unpaidTotal), unpaidJobs.length ? `${unpaidJobs.length} completed jobs not paid` : "Everything paid", unpaidJobs.length ? "warn" : ""],
     ["On time rate", onTimeKnown.length ? `${Math.round((onTime / onTimeKnown.length) * 100)}%` : "-", `${onTimeKnown.length} jobs tracked`],
     ["Avg feedback", avgFb ? `${avgFb.toFixed(1)} / 5` : "-", `${fb.length} responses`],
   ];
-  $("kpis").replaceChildren(...kpis.map(([l, v, s]) =>
-    el("div", { class: "kpi" }, el("div", { class: "kpi-label" }, l), el("div", { class: "kpi-value" }, String(v)), el("div", { class: "kpi-sub" }, s))
+  $("kpis").replaceChildren(...kpis.map(([l, v, s, tone]) =>
+    el("div", { class: `kpi ${tone || ""}` }, el("div", { class: "kpi-label" }, l), el("div", { class: "kpi-value" }, String(v)), el("div", { class: "kpi-sub" }, s))
   ));
 }
 
+// Requests (outlined) and completed jobs (filled) for each of the last 8 weeks
 function renderWeekly() {
   const weeks = 8;
   const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - start.getDay());
+  const jobDate = (r) => new Date(r.job_date ? r.job_date + "T12:00:00" : r.updated_at || r.created_at);
   const buckets = [];
   for (let i = weeks - 1; i >= 0; i--) {
     const s = new Date(start); s.setDate(s.getDate() - i * 7);
     const e = new Date(s); e.setDate(e.getDate() + 7);
-    buckets.push({ s, count: rows.filter((r) => { const t = new Date(r.created_at); return t >= s && t < e; }).length });
+    const inWeek = (t) => t >= s && t < e;
+    buckets.push({
+      s,
+      req: rows.filter((r) => inWeek(new Date(r.created_at))).length,
+      jobs: rows.filter((r) => r.status === "completed" && inWeek(jobDate(r))).length,
+    });
   }
-  const max = Math.max(1, ...buckets.map((b) => b.count));
+  const max = Math.max(1, ...buckets.map((b) => Math.max(b.req, b.jobs)));
   $("weekly").replaceChildren(...buckets.map((b) =>
-    el("div", { class: "bar", title: `Week of ${fmtDate(b.s.toISOString())}: ${b.count}` },
-      el("div", { class: "bar-val" }, String(b.count)),
-      el("div", { class: "bar-fill", style: `height:${(b.count / max) * 130}px` }),
+    el("div", { class: "bar", title: `Week of ${fmtDate(b.s.toISOString())}: ${b.req} requests, ${b.jobs} jobs done` },
+      el("div", { class: "bar-pair" },
+        el("div", { class: "bar-col" }, el("div", { class: "bar-val" }, String(b.req)), el("div", { class: "bar-fill outline", style: `height:${(b.req / max) * 120}px` })),
+        el("div", { class: "bar-col" }, el("div", { class: "bar-val" }, String(b.jobs)), el("div", { class: "bar-fill", style: `height:${(b.jobs / max) * 120}px` }))),
       el("div", { class: "bar-label" }, fmtDate(b.s.toISOString())))
   ));
 }
@@ -273,7 +327,7 @@ function renderTable(set) {
       ...STATUSES.map((s) => el("option", { value: s, selected: r.status === s }, s[0].toUpperCase() + s.slice(1))));
     return el("tr", {},
       el("td", {}, fmtDate(r.created_at)),
-      el("td", {}, el("div", {}, r.name), el("div", { class: "muted", style: "font-size:13px" }, r.phone)),
+      el("td", {}, el("div", {}, r.name), el("div", { class: "muted", style: "font-size:13px" }, `${r.phone}${r.channel && r.channel !== "website" ? ` · via ${label(r.channel)}` : ""}`)),
       el("td", {}, label(r.service)),
       el("td", {}, label(r.area)),
       el("td", {}, fmtDate(r.preferred_date)),
@@ -295,7 +349,7 @@ function feedbackLink(r) {
 function followUpText(r) {
   const first = String(r.name || "").split(" ")[0];
   return `Hi ${first}, thanks for choosing ${CONFIG.BUSINESS_NAME}! How did we do? It takes 10 seconds: ${feedbackLink(r)}` +
-    (r.referral_code ? "" : " Know someone who needs a hand? Send them our way.");
+    ` Know someone who needs a hand? When a friend books with your name as the referral code, you get ${CONFIG.REFERRAL_DISCOUNT} off your next job.`;
 }
 
 function followUpBox(r) {
@@ -325,6 +379,7 @@ async function openDetail(r) {
       ["Date wanted", fmtDate(r.preferred_date)], ["Received", new Date(r.created_at).toLocaleString()],
       ["Pickup", r.pickup_address], ["Drop off", r.dropoff_address],
       ["Items", r.items], ["Access notes", r.access_notes],
+      ["Came in by", label(r.channel || "website")],
       ["Heard about us", label(r.referral_source)], ["Referral code", r.referral_code],
       ["Customer rating", r.feedback_score ? `${r.feedback_score} / 5` : null], ["Customer comment", r.feedback_comment],
     ].map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v || "-"))));
@@ -379,7 +434,7 @@ async function openDetail(r) {
 
 /* ---------- CSV export ---------- */
 function exportCsv() {
-  const cols = ["created_at", "name", "phone", "email", "service", "area", "preferred_date", "pickup_address", "dropoff_address",
+  const cols = ["created_at", "channel", "name", "phone", "email", "service", "area", "preferred_date", "pickup_address", "dropoff_address",
     "items", "status", "quote_amount", "final_price", "expenses", "job_date", "on_time", "paid", "referral_source", "referral_code",
     "feedback_score", "feedback_comment"];
   // Prefix cells that start with = + - @ so spreadsheets do not run them as formulas
@@ -420,7 +475,8 @@ function sampleRows() {
       final_price: status === "completed" ? quote : null,
       job_date: null, on_time: status === "completed" ? rnd() > 0.15 : null,
       paid: status === "completed" ? rnd() > 0.1 : false,
-      expenses: null, notes: null,
+      expenses: status === "completed" ? 20 + Math.round(rnd() * 6) * 5 : null, notes: null,
+      channel: ["website", "website", "text", "call", "facebook"][i % 5],
       feedback_token: "00000000-0000-4000-8000-000000000000",
       feedback_score: fbScore, feedback_comment: null, feedback_at: fbScore ? created.toISOString() : null,
     });

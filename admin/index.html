@@ -78,6 +78,7 @@
             <option value="3650">All time</option>
           </select>
         </label>
+        <button class="btn btn-primary btn-sm" id="add-btn" type="button">+ Add job</button>
         <button class="btn btn-ghost btn-sm" id="refresh-btn" type="button">Refresh</button>
         <button class="btn btn-ghost btn-sm" id="export-btn" type="button">Export CSV</button>
       </div>
@@ -87,7 +88,8 @@
 
     <div class="dash-grid">
       <div class="panel">
-        <h2 class="panel-title">Requests per week</h2>
+        <h2 class="panel-title">Requests and jobs per week</h2>
+        <p class="legend"><span class="key outline"></span>Requests <span class="key"></span>Jobs completed</p>
         <div class="bars" id="weekly"></div>
       </div>
       <div class="panel">
@@ -124,6 +126,40 @@
       <p class="muted" id="empty" hidden>No requests match.</p>
     </div>
   </section>
+
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <form method="dialog" class="detail-close"><button class="btn btn-ghost btn-sm">Close</button></form>
+    <h2 id="add-title" style="font-size:36px;margin:0 0 8px">Add a job</h2>
+    <p class="muted" style="margin:0 0 16px">For requests that came in by call, text or Facebook, so every job shows up in your numbers.</p>
+    <form id="add-form" class="detail-edit" novalidate>
+      <label class="field">Came in by
+        <select class="input" name="channel"><option value="call">Phone call</option><option value="text">Text</option><option value="facebook">Facebook message</option><option value="other">Other</option></select>
+      </label>
+      <label class="field">Status
+        <select class="input" name="status"><option value="new">New</option><option value="quoted">Quoted</option><option value="booked">Booked</option><option value="completed">Completed</option></select>
+      </label>
+      <label class="field">Quote ($)<input class="input" type="number" min="0" step="1" name="quote_amount"></label>
+      <label class="field">Name *<input class="input" name="name" maxlength="120" required></label>
+      <label class="field">Phone *<input class="input" type="tel" name="phone" maxlength="30" required></label>
+      <label class="field">Email<input class="input" type="email" name="email" maxlength="200"></label>
+      <label class="field">Service *
+        <select class="input" name="service" required><option value="">Choose</option><option value="junk_removal">Junk removal</option><option value="moving">Moving</option><option value="both">Both</option></select>
+      </label>
+      <label class="field">Area *
+        <select class="input" name="area" required><option value="">Choose</option><option value="nova">NoVA</option><option value="blacksburg">Blacksburg</option></select>
+      </label>
+      <label class="field">Date wanted<input class="input" type="date" name="preferred_date"></label>
+      <label class="field" style="grid-column:1/-1">Pickup address *<input class="input" name="pickup_address" maxlength="300" required></label>
+      <label class="field" style="grid-column:1/-1">Drop off address<input class="input" name="dropoff_address" maxlength="300"></label>
+      <label class="field" style="grid-column:1/-1">Items *<textarea class="input" name="items" rows="2" maxlength="3000" required></textarea></label>
+      <label class="field">Heard about us
+        <select class="input" name="referral_source"><option value="">Not asked</option><option value="friend">Friend or family</option><option value="facebook">Facebook</option><option value="flyer">Flyer</option><option value="google">Google</option><option value="instagram">Instagram</option><option value="repeat">Repeat customer</option><option value="other">Other</option></select>
+      </label>
+      <label class="field">Referral code<input class="input" name="referral_code" maxlength="50"></label>
+      <div class="form-msg error" id="add-error" role="alert" style="grid-column:1/-1"></div>
+      <button class="btn btn-primary" type="submit" style="grid-column:1/-1">Add job</button>
+    </form>
+  </dialog>
 
   <dialog id="detail" aria-labelledby="detail-name">
     <form method="dialog" class="detail-close"><button class="btn btn-ghost btn-sm">Close</button></form>

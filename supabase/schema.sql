@@ -34,6 +34,7 @@ create table if not exists public.requests (
   referral_source  text check (referral_source is null or referral_source in ('friend','google','instagram','facebook','flyer','repeat','other')),
   referral_code    text check (referral_code is null or char_length(referral_code) <= 50),
   photo_paths      text[] not null default '{}' check (cardinality(photo_paths) <= 6),
+  channel          text not null default 'website' check (channel in ('website','call','text','facebook','other')),
 
   -- from Tommy (owner dashboard)
   status           text not null default 'new' check (status in ('new','quoted','booked','completed','lost')),
@@ -57,6 +58,8 @@ alter table public.requests add column if not exists updated_at timestamptz not 
 alter table public.requests add column if not exists feedback_token uuid not null default gen_random_uuid();
 alter table public.requests add column if not exists feedback_comment text;
 alter table public.requests add column if not exists feedback_at timestamptz;
+alter table public.requests add column if not exists channel text not null default 'website'
+  check (channel in ('website','call','text','facebook','other'));
 
 create index if not exists requests_created_at_idx on public.requests (created_at desc);
 create index if not exists requests_status_idx on public.requests (status);
@@ -110,6 +113,11 @@ drop policy if exists "public can submit requests" on public.requests;
 drop policy if exists "admins read requests" on public.requests;
 create policy "admins read requests" on public.requests
   for select to authenticated using (public.is_admin());
+
+-- Tommy can add jobs that came in by call, text or Facebook message
+drop policy if exists "admins add requests" on public.requests;
+create policy "admins add requests" on public.requests
+  for insert to authenticated with check (public.is_admin());
 
 drop policy if exists "admins update requests" on public.requests;
 create policy "admins update requests" on public.requests

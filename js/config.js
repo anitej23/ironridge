@@ -19,7 +19,8 @@ export const CONFIG = {
   // Google review link for the follow-up text (Google Business Profile > Ask for reviews)
   GOOGLE_REVIEW_URL: "",
 
-  BUSINESS_NAME: "Iron Ridge Hauling Services",
+  BUSINESS_NAME: "Iron Ridge Property Services",
+  REFERRAL_DISCOUNT: "$15",
   PHOTO_BUCKET: "quote-photos",
   MAX_PHOTOS: 6,
   MAX_PHOTO_MB: 8,

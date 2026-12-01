@@ -33,11 +33,19 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Copy only the public website files into _site
+        # Keeps the database code (supabase/), docs and workflow files off the public site
+        run: |
+          mkdir _site
+          cp -r *.html robots.txt sitemap.xml .nojekyll css js images admin _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+          # Stop the deploy if a secret Supabase key was pasted into the site by mistake
+          # (new style sb_secret_ keys, or an old style JWT whose role is service_role)
+          if grep -rqE "sb_secret_[A-Za-z0-9_-]{10,}|c2VydmljZV9yb2xl|NlcnZpY2Vfcm9sZ|zZXJ2aWNlX3JvbG" _site; then echo "Secret key found in site files. Stopping." && exit 1; fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
