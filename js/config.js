@@ -7,14 +7,14 @@
 
 export const CONFIG = {
   // Supabase > Project Settings > API (or Data API)
-  SUPABASE_URL: "",        // e.g. "https://abcdxyz.supabase.co"
-  SUPABASE_ANON_KEY: "",   // the "anon public" or "publishable" key (safe to share)
+  SUPABASE_URL: "https://ecdzcmhovcqwjiivaynt.supabase.co",      // e.g. "https://abcdxyz.supabase.co"
+  SUPABASE_ANON_KEY: "sb_publishable_9mL78QnVASABgNsAIEcDTw_9K_qqFWp",  // the "anon public" or "publishable" key (safe to share)
 
   // Cloudflare Turnstile SITE key (public). The SECRET key goes in Supabase secrets.
-  TURNSTILE_SITE_KEY: "",
+  TURNSTILE_SITE_KEY: "0x4AAAAAAGb9HR219VaAVJTp",
 
   // Cloudflare Web Analytics token (public). Leave empty to turn analytics off.
-  CF_ANALYTICS_TOKEN: "",
+  CF_ANALYTICS_TOKEN: "94a80cb7af484cbd9b3f23d9a3d4fb9e",
 
   // Google review link for the follow-up text (Google Business Profile > Ask for reviews)
   GOOGLE_REVIEW_URL: "",
